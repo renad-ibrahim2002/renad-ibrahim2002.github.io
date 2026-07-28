@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renad Ibrahim — ML &amp; Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0: #0a0e1a;
+    --bg-1: #0f1526;
+    --bg-2: #151d33;
+    --bg-3: #1c2540;
+    --border: #2a3453;
+    --border-soft: #1f2740;
+    --text-0: #eef0f7;
+    --text-1: #aab2cc;
+    --text-2: #6b7594;
+    --amber: #f2a65a;
+    --amber-dim: #a97a4a;
+    --teal: #5fd4c4;
+    --rose: #e8788a;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    background: var(--bg-0);
+    color: var(--text-0);
+    font-family: var(--sans);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(95,212,196,0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(242,166,90,0.05), transparent);
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--amber); color: var(--bg-0); }
+
+  :focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- TAB NAV ---------- */
+  .tabnav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,14,26,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .tabnav-inner{
+    max-width: 920px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabnav-inner::-webkit-scrollbar{ display:none; }
+  .tab-dots{ display:flex; gap:6px; padding-right: 16px; flex-shrink:0; }
+  .tab-dots span{ width:10px; height:10px; border-radius:50%; display:block; }
+  .tab-dots span:nth-child(1){ background:#e8788a55; border:1px solid #e8788a88; }
+  .tab-dots span:nth-child(2){ background:#f2a65a55; border:1px solid #f2a65a88; }
+  .tab-dots span:nth-child(3){ background:#5fd4c455; border:1px solid #5fd4c488; }
+  .tab{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 14px 16px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .tab:hover{ color: var(--text-0); }
+  .tab.active{ color: var(--amber); border-bottom-color: var(--amber); }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{ padding: 72px 0 56px; }
+  .terminal{
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 11px 16px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .terminal-bar .dots{ display:flex; gap:7px; }
+  .terminal-bar .dots span{ width:11px; height:11px; border-radius:50%; }
+  .terminal-bar .dots span:nth-child(1){ background:#e8788a; }
+  .terminal-bar .dots span:nth-child(2){ background:#f2a65a; }
+  .terminal-bar .dots span:nth-child(3){ background:#5fd4c4; }
+  .terminal-bar .title{
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    margin-left: 8px;
+  }
+  .terminal-body{
+    padding: 28px 24px 32px;
+    font-family: var(--mono);
+    font-size: 14px;
+    min-height: 220px;
+  }
+  .line{ margin-bottom: 6px; }
+  .line[data-reveal]{ opacity: 0; transition: opacity .35s ease; }
+  .line[data-reveal].revealed{ opacity: 1; }
+  .prompt{ color: var(--teal); }
+  .path{ color: var(--amber-dim); }
+  .out{ color: var(--text-1); margin-bottom: 14px; }
+  .out.big{
+    color: var(--text-0);
+    font-family: var(--sans);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 4px 0 4px;
+  }
+  .out.role{ color: var(--teal); font-family: var(--mono); font-size: 15px; margin-bottom: 18px; }
+  .type-cursor{
+    display: inline-block; width:8px; height:16px; background:var(--amber);
+    vertical-align: text-bottom; margin-left:2px;
+    animation: blink 1s step-end infinite;
+    opacity: 0;
+  }
+  .type-cursor.active{ opacity: 1; }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--amber);
+    vertical-align: text-bottom; margin-left:4px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+
+  .hero-links{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 22px; }
+  .hero-links a{
+    font-family: var(--mono); font-size: 13px;
+    color: var(--text-1);
+    text-decoration:none;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .hero-links a:hover{ border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--border-soft); }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; color: var(--teal);
+    letter-spacing: .04em;
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:'//'; color: var(--text-2); }
+  h2{
+    font-family: var(--sans); font-weight: 700; font-size: 26px;
+    color: var(--text-0); margin-bottom: 28px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1fr; gap: 20px; }
+  .comment-block{
+    font-family: var(--mono); font-size: 14px; color: var(--text-1);
+    background: var(--bg-1);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--amber);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .comment-block .hash{ color: var(--text-2); }
+  .comment-block p{ margin: 6px 0; }
+  .comment-block strong{ color: var(--text-0); font-weight: 600; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-file{
+    background: var(--bg-1);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .skills-head{
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    padding: 10px 18px; border-bottom: 1px solid var(--border-soft);
+    background: var(--bg-2);
+  }
+  .skills-body{ padding: 22px; }
+  .skill-cat{ margin-bottom: 18px; }
+  .skill-cat:last-child{ margin-bottom: 0; }
+  .skill-key{
+    font-family: var(--mono); font-size: 13px; color: var(--rose);
+  }
+  .skill-key .quote{ color: var(--text-2); }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip{
+    font-family: var(--mono); font-size: 12.5px;
+    color: var(--text-1);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 10px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-list{ display:flex; flex-direction:column; gap: 20px; }
+  .proj-card{
+    background: var(--bg-1);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .proj-card:hover{ border-color: var(--amber-dim); transform: translateY(-2px); }
+  .proj-tab{
+    display:flex; align-items:baseline; justify-content: space-between; gap: 12px; flex-wrap:wrap;
+    padding: 14px 20px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .proj-name{ font-family: var(--mono); font-size: 14px; color: var(--text-0); font-weight:600; }
+  .proj-date{ font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+  .proj-body{ padding: 20px 20px 22px; }
+  .proj-role{ font-family: var(--mono); font-size: 12px; color: var(--teal); margin-bottom: 12px; }
+  .proj-desc{ font-size: 14.5px; color: var(--text-1); margin-bottom: 16px; }
+  .proj-code{
+    font-family: var(--mono); font-size: 12.5px;
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .c-kw{ color: var(--rose); }
+  .c-fn{ color: var(--teal); }
+  .c-str{ color: var(--amber); }
+  .c-com{ color: var(--text-2); }
+  .c-out{ color: var(--text-1); }
+  .proj-links{ margin-top: 14px; display:flex; gap: 14px; }
+  .proj-links a{
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    text-decoration:none; border-bottom: 1px dashed var(--border);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .proj-links a:hover{ color: var(--amber); border-color: var(--amber); }
+
+  /* ---------- EXPERIENCE (git log) ---------- */
+  .gitlog{ font-family: var(--mono); font-size: 13.5px; }
+  .commit{
+    display:grid; grid-template-columns: 90px 1fr; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--border-soft);
+  }
+  .commit:last-child{ border-bottom: none; }
+  .commit-hash{ color: var(--amber); }
+  .commit-body .msg{ color: var(--text-0); font-weight:600; margin-bottom: 4px; }
+  .commit-body .meta{ color: var(--text-2); font-size: 12px; margin-bottom: 8px; }
+  .commit-body ul{ color: var(--text-1); font-family: var(--sans); font-size: 14px; padding-left: 18px; }
+  .commit-body li{ margin-bottom: 4px; }
+
+  /* ---------- EDU + CERTS ---------- */
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px){ .two-col{ grid-template-columns: 1fr; } }
+  .panel{
+    background: var(--bg-1); border: 1px solid var(--border-soft);
+    border-radius: 8px; padding: 20px;
+  }
+  .panel h3{
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px;
+  }
+  .edu-item strong{ display:block; font-size: 15px; margin-bottom: 3px; }
+  .edu-item span{ color: var(--text-2); font-family: var(--mono); font-size: 12.5px; }
+  .cert-item{
+    display:flex; align-items:flex-start; gap: 10px;
+    font-size: 13.5px; color: var(--text-1);
+    padding: 8px 0; border-bottom: 1px solid var(--border-soft);
+  }
+  .cert-item:last-child{ border-bottom:none; }
+  .cert-item::before{ content:'✓'; color: var(--teal); font-family: var(--mono); flex-shrink:0; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-term{
+    background: var(--bg-1); border: 1px solid var(--border-soft);
+    border-radius: 8px; padding: 26px 24px;
+    font-family: var(--mono); font-size: 14px;
+  }
+  .contact-term .prompt-line{ color: var(--teal); margin-bottom: 14px; }
+  .contact-rows{ display:flex; flex-direction:column; gap: 10px; }
+  .contact-row{ display:flex; gap: 10px; color: var(--text-1); }
+  .contact-row .k{ color: var(--text-2); min-width: 74px; }
+  .contact-row a{ color: var(--text-0); text-decoration:none; border-bottom: 1px solid var(--border); }
+  .contact-row a:hover{ color: var(--amber); border-color: var(--amber); }
+
+  footer{
+    text-align:center; padding: 32px 24px 48px;
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+  }
+</style>
+</head>
+<body>
+
+  <nav class="tabnav">
+    <div class="tabnav-inner">
+      <div class="tab-dots"><span></span><span></span><span></span></div>
+      <a class="tab active" href="#about">about.md</a>
+      <a class="tab" href="#skills">skills.json</a>
+      <a class="tab" href="#projects">projects/</a>
+      <a class="tab" href="#experience">experience.log</a>
+      <a class="tab" href="#contact">contact.sh</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="title">renad@ml-portfolio — zsh</div>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="line">
+            <span class="prompt">renad@ml-portfolio</span><span class="path"> ~ %</span>
+            <span class="typed" data-text="whoami"></span><span class="type-cursor"></span>
+          </div>
+          <div class="line out big" data-reveal>Renad Ibrahim</div>
+          <div class="line out role" data-reveal>Machine Learning &amp; Data Science · B.S. Computer Science, AUBH '26</div>
+          <div class="line">
+            <span class="prompt">renad@ml-portfolio</span><span class="path"> ~ %</span>
+            <span class="typed" data-text="cat mission.txt"></span><span class="type-cursor"></span>
+          </div>
+          <div class="line out" data-reveal>Turning messy, imbalanced, real-world data into models that hold up —<br>not just leaderboard demos.<span class="cursor"></span></div>
+        </div>
+      </div>
+      <div class="hero-links">
+        <a href="#projects">→ view projects</a>
+        <a href="mailto:journalss2002@gmail.com">✉ email</a>
+        <a href="https://linkedin.com/in/renad-ibrahim2002" target="_blank" rel="noopener">in linkedin</a>
+        <a href="https://github.com/renad-ibrahim2002" target="_blank" rel="noopener">⌥ github</a>
+        <a href="tel:+966548940430">☎ +966 54 894 0430</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">about.md</div>
+      <h2>A little context</h2>
+      <div class="about-grid">
+        <div class="comment-block">
+          <p><span class="hash">#</span> I'm a Computer Science student at the American University of Bahrain, graduating December 2026,</p>
+          <p><span class="hash">#</span> with a focus on <strong>machine learning and applied data science</strong>. My work spans NLP, classical</p>
+          <p><span class="hash">#</span> ML (SVM, ensemble methods), and imbalanced-data problems like fraud detection.</p>
+          <p>&nbsp;</p>
+          <p><span class="hash">#</span> I've published peer-reviewed research on sentiment classification, presented internationally,</p>
+          <p><span class="hash">#</span> and led cross-functional teams shipping real mobile products. Currently interning as a</p>
+          <p><span class="hash">#</span> Systems Analyst, translating messy business requirements into technical solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">skills.json</div>
+      <h2>What I work with</h2>
+      <div class="skills-file">
+        <div class="skills-head">~/skills.json</div>
+        <div class="skills-body">
+          <div class="skill-cat">
+            <div class="skill-key"><span class="quote">"</span>languages<span class="quote">"</span>:</div>
+            <div class="chip-row">
+              <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C#</span>
+              <span class="chip">SQL</span><span class="chip">Dart</span><span class="chip">Swift</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <div class="skill-key"><span class="quote">"</span>machine_learning<span class="quote">"</span>:</div>
+            <div class="chip-row">
+              <span class="chip">SVM</span><span class="chip">Random Forest</span><span class="chip">CNN</span>
+              <span class="chip">Logistic Regression</span><span class="chip">Decision Trees</span>
+              <span class="chip">NLP / TF-IDF</span><span class="chip">K-Means</span><span class="chip">DBSCAN</span><span class="chip">SMOTE</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <div class="skill-key"><span class="quote">"</span>tools_and_platforms<span class="quote">"</span>:</div>
+            <div class="chip-row">
+              <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Git / GitHub</span>
+              <span class="chip">MySQL</span><span class="chip">Power BI</span><span class="chip">Azure AI</span><span class="chip">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">projects/</div>
+      <h2>Selected work</h2>
+      <div class="proj-list">
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">sentiment-classifier-api/</span>
+            <span class="proj-date">Jul 2026</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Deployed ML Service</div>
+            <p class="proj-desc">Took a TF-IDF + SVM sentiment classifier from notebook to production — trained on 2,000 labeled reviews, wrapped in a FastAPI service, and containerized with Docker for deployment.</p>
+            <div class="proj-code"><span class="c-kw">POST</span> /predict  <span class="c-com">{"text": "..."}</span><br>
+<span class="c-out">&gt;&gt;&gt; {"sentiment": "positive", "confidence": <span class="c-str">0.7025</span>}</span>  <span class="c-com"># 85% test accuracy</span></div>
+            <div class="proj-links">
+              <a href="https://github.com/renad-ibrahim2002/sentiment-classifier-api" target="_blank" rel="noopener">→ view on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">churn-analytics-dashboard/</span>
+            <span class="proj-date">Jul 2026</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Data Analytics & ML</div>
+            <p class="proj-desc">End-to-end analytics project on 7,043 customer records — SQL-driven business insights, a trained churn-prediction classifier, and an interactive Streamlit dashboard a non-technical stakeholder could actually use.</p>
+            <div class="proj-code"><span class="c-com">-- SQL: highest-risk segment found</span><br>
+<span class="c-kw">SELECT</span> Contract, InternetService, churn_rate <span class="c-com">-- month-to-month + fiber, &lt;12mo tenure</span><br>
+<span class="c-out">&gt;&gt;&gt; churn_rate: <span class="c-str">70.6%</span>  <span class="c-com"># model: 76.7% acc, 0.84 ROC-AUC</span></span></div>
+            <div class="proj-links">
+              <a href="https://github.com/renad-ibrahim2002/churn-analytics-dashboard" target="_blank" rel="noopener">→ view on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">sentiment_analysis_research.ipynb</span>
+            <span class="proj-date">Jan 2025 – Oct 2025</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Published Research Author · Scopus-indexed</div>
+            <p class="proj-desc">Built an NLP pipeline with TF-IDF feature extraction and benchmarked SVM, Random Forest, and CNN for sentiment classification. Published findings and presented at ICEAST, an international peer-reviewed conference in Muscat, Oman.</p>
+            <div class="proj-code"><span class="c-com"># model comparison — held-out test set</span><br>
+<span class="c-fn">svm</span>.evaluate(X_test, y_test)<br>
+<span class="c-out">&gt;&gt;&gt; accuracy: <span class="c-str">72.15%</span>  <span class="c-com"># best of the three</span></span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">fraud_detection_pipeline.py</span>
+            <span class="proj-date">Sep 2025 – Jan 2026</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Developer &amp; Data Scientist</div>
+            <p class="proj-desc">Built a fraud classification pipeline on highly imbalanced financial data. Applied SMOTE and engineered features to improve minority-class detection, then evaluated Logistic Regression and Decision Tree models on precision, recall, F1, and ROC-AUC — with K-Means and DBSCAN used to segment high-risk behavioral patterns.</p>
+            <div class="proj-code"><span class="c-kw">from</span> imblearn.over_sampling <span class="c-kw">import</span> SMOTE<br>
+<span class="c-com"># highly imbalanced: ~0.2% fraud cases</span><br>
+X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">uniride/</span>
+            <span class="proj-date">Sep 2025 – Jan 2026</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Sprint Team Leader</div>
+            <p class="proj-desc">Led a student sprint team building a cross-platform ride-sharing app with real-time location matching via the Google Maps API — shipped to both iOS and Android.</p>
+            <div class="proj-code"><span class="c-com">// stack</span><br>
+<span class="c-kw">const</span> stack = [<span class="c-str">'Flutter'</span>, <span class="c-str">'Firebase'</span>, <span class="c-str">'Google Maps API'</span>];<br>
+<span class="c-fn">ship</span>(stack) <span class="c-com">// → iOS + Android</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">experience.log</div>
+      <h2>git log --oneline --stat</h2>
+      <div class="gitlog">
+        <div class="commit">
+          <div class="commit-hash">a3f9c1e</div>
+          <div class="commit-body">
+            <div class="msg">System Analyst — Intern @ H. M. Al Rugaib &amp; Sons Trading Co.</div>
+            <div class="meta">Jun 2026 – Present</div>
+            <ul>
+              <li>Analyze business systems and workflows across retail operations, translating stakeholder requirements into system-level recommendations that close process gaps and streamline reporting.</li>
+              <li>Partner with operations and IT teams to support data-driven decision-making, directly contributing to system improvement initiatives.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="commit">
+          <div class="commit-hash">7d2b8a4</div>
+          <div class="commit-body">
+            <div class="msg">Teaching Assistant, COSC 312 — Design &amp; Usage of Databases @ AUBH</div>
+            <div class="meta">Feb 2026 – May 2026</div>
+            <ul>
+              <li>Supported delivery of a database design and usage course for 30+ students, guiding them through core database design principles and hands-on SQL coursework.</li>
+              <li>Graded assignments and delivered technical feedback on database design and query implementation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">credentials/</div>
+      <h2>Education &amp; certifications</h2>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <strong>B.S. Computer Science</strong>
+            <span>American University of Bahrain — Riffa, Bahrain<br>Sep 2022 – Dec 2026</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Certifications</h3>
+          <div class="cert-item">Cisco CCNA: Switching, Routing &amp; Wireless Essentials — 2026</div>
+          <div class="cert-item">Cisco CCNA: Enterprise Networking, Security &amp; Automation — 2026</div>
+          <div class="cert-item">Microsoft Certified: Azure AI Fundamentals — 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow">contact.sh</div>
+      <h2>Let's connect</h2>
+      <div class="contact-term">
+        <div class="prompt-line">$ ./contact.sh --reach-out</div>
+        <div class="contact-rows">
+          <div class="contact-row"><span class="k">email</span> <a href="mailto:journalss2002@gmail.com">journalss2002@gmail.com</a></div>
+          <div class="contact-row"><span class="k">phone</span> <a href="tel:+966548940430">+966 54 894 0430</a></div>
+          <div class="contact-row"><span class="k">linkedin</span> <a href="https://linkedin.com/in/renad-ibrahim2002" target="_blank" rel="noopener">linkedin.com/in/renad-ibrahim2002</a></div>
+          <div class="contact-row"><span class="k">github</span> <a href="https://github.com/renad-ibrahim2002" target="_blank" rel="noopener">github.com/renad-ibrahim2002</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>built by Renad Ibrahim · single-page portfolio</footer>
+
+<script>
+  // typing animation for the hero terminal
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeSequence() {
+    const body = document.getElementById('terminalBody');
+    if (!body) return;
+    const children = Array.from(body.children);
+
+    if (prefersReducedMotion) {
+      children.forEach(el => {
+        const typed = el.querySelector('.typed');
+        if (typed) typed.textContent = typed.dataset.text;
+        el.classList.add('revealed');
+      });
+      return;
+    }
+
+    let i = 0;
+    function next() {
+      if (i >= children.length) return;
+      const el = children[i];
+      const typed = el.querySelector('.typed');
+
+      if (typed) {
+        // command line: type it out character by character
+        const cursor = el.querySelector('.type-cursor');
+        const text = typed.dataset.text;
+        let c = 0;
+        cursor.classList.add('active');
+        el.style.opacity = '1';
+        const typer = setInterval(() => {
+          typed.textContent = text.slice(0, c + 1);
+          c++;
+          if (c >= text.length) {
+            clearInterval(typer);
+            cursor.classList.remove('active');
+            i++;
+            setTimeout(next, 220);
+          }
+        }, 38);
+      } else {
+        // output line: just reveal it
+        el.classList.add('revealed');
+        i++;
+        setTimeout(next, 180);
+      }
+    }
+    next();
+  }
+
+  typeSequence();
+
+  // active tab highlighting on scroll
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const tabs = document.querySelectorAll('.tab');
+  const setActive = () => {
+    let current = 'about';
+    const y = window.scrollY + 120;
+    document.querySelectorAll('section[id]').forEach(sec => {
+      if (y >= sec.offsetTop) current = sec.id;
+    });
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+
+</body>
+</html>
