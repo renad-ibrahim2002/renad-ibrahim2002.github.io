@@ -245,6 +245,43 @@
     padding: 14px 16px;
     overflow-x: auto;
   }
+  .live-widget{
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 4px;
+  }
+  .live-widget-input{
+    width: 100%;
+    font-family: var(--mono); font-size: 13px;
+    color: var(--text-0);
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+  .live-widget-input:focus{ outline: none; border-color: var(--teal); }
+  .live-widget-btn{
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    color: var(--bg-0);
+    background: var(--teal);
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: opacity .15s ease;
+  }
+  .live-widget-btn:hover{ opacity: 0.85; }
+  .live-widget-btn:disabled{ opacity: 0.5; cursor: wait; }
+  .live-widget-result{
+    font-family: var(--mono); font-size: 12.5px;
+    color: var(--text-2);
+    margin-top: 10px;
+  }
+  .live-widget-result.positive{ color: var(--teal); }
+  .live-widget-result.negative{ color: var(--rose); }
   .c-kw{ color: var(--rose); }
   .c-fn{ color: var(--teal); }
   .c-str{ color: var(--amber); }
@@ -342,7 +379,7 @@
             <span class="prompt">renad@ml-portfolio</span><span class="path"> ~ %</span>
             <span class="typed" data-text="cat mission.txt"></span><span class="type-cursor"></span>
           </div>
-          <div class="line out" data-reveal>Turning messy, imbalanced, real-world data into models that hold up —<br>not just leaderboard demos.<span class="cursor"></span></div>
+          <div class="line out" data-reveal>Building and deploying machine learning models, from research through production.<span class="cursor"></span></div>
         </div>
       </div>
       <div class="hero-links">
@@ -366,8 +403,9 @@
           <p><span class="hash">#</span> ML (SVM, ensemble methods), and imbalanced-data problems like fraud detection.</p>
           <p>&nbsp;</p>
           <p><span class="hash">#</span> I've published peer-reviewed research on sentiment classification, presented internationally,</p>
-          <p><span class="hash">#</span> and led cross-functional teams shipping real mobile products. Currently interning as a</p>
-          <p><span class="hash">#</span> Systems Analyst, translating messy business requirements into technical solutions.</p>
+          <p><span class="hash">#</span> and led the sprint team behind UniRide, a cross-platform ride-sharing app built with Flutter</p>
+          <p><span class="hash">#</span> and Firebase. Currently interning as a Systems Analyst, translating messy business</p>
+          <p><span class="hash">#</span> requirements into technical solutions.</p>
         </div>
       </div>
     </div>
@@ -421,9 +459,13 @@
           <div class="proj-body">
             <div class="proj-role">Deployed ML Service</div>
             <p class="proj-desc">Took a TF-IDF + SVM sentiment classifier from notebook to production — trained on 2,000 labeled reviews, wrapped in a FastAPI service, and containerized with Docker for deployment.</p>
-            <div class="proj-code"><span class="c-kw">POST</span> /predict  <span class="c-com">{"text": "..."}</span><br>
-<span class="c-out">&gt;&gt;&gt; {"sentiment": "positive", "confidence": <span class="c-str">0.7025</span>}</span>  <span class="c-com"># 85% test accuracy</span></div>
+            <div class="live-widget">
+              <input type="text" class="live-widget-input" id="sentimentInput" placeholder="Type a sentence and see it classified live…" value="This movie was surprisingly good, I really enjoyed it">
+              <button class="live-widget-btn" id="sentimentBtn">Classify</button>
+              <div class="live-widget-result" id="sentimentResult">→ click Classify to call the live API</div>
+            </div>
             <div class="proj-links">
+              <a href="https://sentiment-classifier-api-z592.onrender.com/docs" target="_blank" rel="noopener">→ full API docs</a>
               <a href="https://github.com/renad-ibrahim2002/sentiment-classifier-api" target="_blank" rel="noopener">→ view on GitHub</a>
             </div>
           </div>
@@ -564,6 +606,39 @@ X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
   <footer>built by Renad Ibrahim · single-page portfolio</footer>
 
 <script>
+  // live sentiment API widget
+  const sentimentBtn = document.getElementById('sentimentBtn');
+  const sentimentInput = document.getElementById('sentimentInput');
+  const sentimentResult = document.getElementById('sentimentResult');
+
+  if (sentimentBtn) {
+    sentimentBtn.addEventListener('click', async () => {
+      const text = sentimentInput.value.trim();
+      if (!text) return;
+
+      sentimentBtn.disabled = true;
+      sentimentResult.className = 'live-widget-result';
+      sentimentResult.textContent = '→ calling live API… (may take ~30s if the server was asleep)';
+
+      try {
+        const res = await fetch('https://sentiment-classifier-api-z592.onrender.com/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        sentimentResult.textContent = `→ ${data.sentiment} (confidence: ${(data.confidence * 100).toFixed(1)}%)`;
+        sentimentResult.className = 'live-widget-result ' + data.sentiment;
+      } catch (err) {
+        sentimentResult.textContent = '→ could not reach the API — it may be waking up from sleep, try again in a moment';
+        sentimentResult.className = 'live-widget-result';
+      } finally {
+        sentimentBtn.disabled = false;
+      }
+    });
+  }
+
   // typing animation for the hero terminal
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
