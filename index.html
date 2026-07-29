@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Renad Ibrahim — ML &amp; Data Science</title>
+<meta name="description" content="Machine Learning &amp; Data Science portfolio — published research, deployed ML API, SQL analytics dashboard, and fraud detection pipeline.">
+<meta property="og:title" content="Renad Ibrahim — ML &amp; Data Science">
+<meta property="og:description" content="Published ML researcher building end-to-end data science projects — from notebook to deployment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://renad-ibrahim2002.github.io">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Renad Ibrahim — ML &amp; Data Science">
+<meta name="twitter:description" content="Published ML researcher building end-to-end data science projects — from notebook to deployment.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0e1a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%23f2a65a' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -158,6 +167,17 @@
     transition: border-color .15s ease, color .15s ease, transform .15s ease;
   }
   .hero-links a:hover{ border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+  .resume-btn{
+    background: var(--amber) !important;
+    color: var(--bg-0) !important;
+    border-color: var(--amber) !important;
+    font-weight: 600;
+  }
+  .resume-btn:hover{
+    background: var(--teal) !important;
+    border-color: var(--teal) !important;
+    color: var(--bg-0) !important;
+  }
 
   /* ---------- SECTION GENERIC ---------- */
   section{ padding: 64px 0; border-top: 1px solid var(--border-soft); }
@@ -245,6 +265,24 @@
     padding: 14px 16px;
     overflow-x: auto;
   }
+  .chart-wrap{
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+    height: 180px;
+  }
+  .stat-callout{
+    font-family: var(--mono); font-size: 13px;
+    color: var(--text-1);
+    margin-top: 12px;
+  }
+  .stat-num{
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 16px;
+  }
   .live-widget{
     background: var(--bg-0);
     border: 1px solid var(--border-soft);
@@ -311,6 +349,8 @@
   /* ---------- EDU + CERTS ---------- */
   .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 640px){ .two-col{ grid-template-columns: 1fr; } }
+  .three-col{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media (max-width: 780px){ .three-col{ grid-template-columns: 1fr; } }
   .panel{
     background: var(--bg-1); border: 1px solid var(--border-soft);
     border-radius: 8px; padding: 20px;
@@ -383,8 +423,9 @@
         </div>
       </div>
       <div class="hero-links">
+        <a href="Renad_Ibrahim_CV.pdf" class="resume-btn" download>⬇ download resume</a>
         <a href="#projects">→ view projects</a>
-        <a href="mailto:journalss2002@gmail.com">✉ email</a>
+        <a href="mailto:renad.ibrahim.cs@gmail.com">✉ email</a>
         <a href="https://linkedin.com/in/renad-ibrahim2002" target="_blank" rel="noopener">in linkedin</a>
         <a href="https://github.com/renad-ibrahim2002" target="_blank" rel="noopener">⌥ github</a>
         <a href="tel:+966548940430">☎ +966 54 894 0430</a>
@@ -403,7 +444,8 @@
           <p><span class="hash">#</span> ML (SVM, ensemble methods), and imbalanced-data problems like fraud detection.</p>
           <p>&nbsp;</p>
           <p><span class="hash">#</span> I've published peer-reviewed research on sentiment classification, presented internationally,</p>
-          <p><span class="hash">#</span> and led the sprint team behind UniRide, a cross-platform ride-sharing app built with Flutter</p>
+          <p><span class="hash">#</span> and served as Sprint Team Leader for UniRide, a cross-platform ride-sharing app built by a</p>
+          <p><span class="hash">#</span> 4-5 person student team with Flutter</p>
           <p><span class="hash">#</span> and Firebase. Currently interning as a Systems Analyst, translating messy business</p>
           <p><span class="hash">#</span> requirements into technical solutions.</p>
         </div>
@@ -458,7 +500,7 @@
           </div>
           <div class="proj-body">
             <div class="proj-role">Deployed ML Service</div>
-            <p class="proj-desc">Took a TF-IDF + SVM sentiment classifier from notebook to production — trained on 2,000 labeled reviews, wrapped in a FastAPI service, and containerized with Docker for deployment.</p>
+            <p class="proj-desc">Manually reading customer feedback doesn't scale — this project turns raw text into an automated signal a business could act on instantly. Trained a TF-IDF + SVM sentiment classifier on 2,000 labeled reviews, then deployed it as a live API (FastAPI, Docker) so any application could get real-time predictions.</p>
             <div class="live-widget">
               <input type="text" class="live-widget-input" id="sentimentInput" placeholder="Type a sentence and see it classified live…" value="This movie was surprisingly good, I really enjoyed it">
               <button class="live-widget-btn" id="sentimentBtn">Classify</button>
@@ -478,11 +520,12 @@
           </div>
           <div class="proj-body">
             <div class="proj-role">Data Analytics & ML</div>
-            <p class="proj-desc">End-to-end analytics project on 7,043 customer records — SQL-driven business insights, a trained churn-prediction classifier, and an interactive Streamlit dashboard a non-technical stakeholder could actually use.</p>
-            <div class="proj-code"><span class="c-com">-- SQL: highest-risk segment found</span><br>
-<span class="c-kw">SELECT</span> Contract, InternetService, churn_rate <span class="c-com">-- month-to-month + fiber, &lt;12mo tenure</span><br>
-<span class="c-out">&gt;&gt;&gt; churn_rate: <span class="c-str">70.6%</span>  <span class="c-com"># model: 76.7% acc, 0.84 ROC-AUC</span></span></div>
+            <p class="proj-desc">Telecom companies lose recurring revenue every time a customer cancels — the goal here was identifying who's at risk and why, before it's too late. Analyzed 7,043 customer records with SQL to surface the highest-risk segments, trained a churn-prediction classifier, and built an interactive dashboard a retention team could actually use day-to-day.</p>
+            <div class="chart-wrap">
+              <canvas id="churnChart" role="img" aria-label="Bar chart showing churn rate by contract type: Month-to-month 42.71%, One year 11.27%, Two year 2.83%">Churn rate by contract type — Month-to-month: 42.71%, One year: 11.27%, Two year: 2.83%</canvas>
+            </div>
             <div class="proj-links">
+              <a href="https://renad-churn-analytics.streamlit.app" target="_blank" rel="noopener">→ try it live</a>
               <a href="https://github.com/renad-ibrahim2002/churn-analytics-dashboard" target="_blank" rel="noopener">→ view on GitHub</a>
             </div>
           </div>
@@ -495,10 +538,13 @@
           </div>
           <div class="proj-body">
             <div class="proj-role">Published Research Author · Scopus-indexed</div>
-            <p class="proj-desc">Built an NLP pipeline with TF-IDF feature extraction and benchmarked SVM, Random Forest, and CNN for sentiment classification. Published findings and presented at ICEAST, an international peer-reviewed conference in Muscat, Oman.</p>
-            <div class="proj-code"><span class="c-com"># model comparison — held-out test set</span><br>
-<span class="c-fn">svm</span>.evaluate(X_test, y_test)<br>
-<span class="c-out">&gt;&gt;&gt; accuracy: <span class="c-str">72.15%</span>  <span class="c-com"># best of the three</span></span></div>
+            <p class="proj-desc">Understanding public sentiment at scale is impossible to do by hand — this research set out to find which machine learning approach handles it most reliably. Built an NLP pipeline with TF-IDF feature extraction and benchmarked SVM, Random Forest, and CNN for sentiment classification. Published findings and presented at ICEAST, an international peer-reviewed conference in Muscat, Oman.</p>
+            <div class="chart-wrap">
+              <canvas id="modelChart" role="img" aria-label="Bar chart comparing accuracy of three sentiment classification models: Random Forest 71.39%, SVM 72.15%, CNN 65.91%">Model accuracy — Random Forest: 71.39%, SVM: 72.15%, CNN: 65.91%</canvas>
+            </div>
+            <div class="proj-links">
+              <a href="https://iopscience.iop.org/article/10.1088/1742-6596/3191/1/012107" target="_blank" rel="noopener">→ read the published paper</a>
+            </div>
           </div>
         </article>
 
@@ -508,11 +554,15 @@
             <span class="proj-date">Sep 2025 – Jan 2026</span>
           </div>
           <div class="proj-body">
-            <div class="proj-role">Developer &amp; Data Scientist</div>
-            <p class="proj-desc">Built a fraud classification pipeline on highly imbalanced financial data. Applied SMOTE and engineered features to improve minority-class detection, then evaluated Logistic Regression and Decision Tree models on precision, recall, F1, and ROC-AUC — with K-Means and DBSCAN used to segment high-risk behavioral patterns.</p>
-            <div class="proj-code"><span class="c-kw">from</span> imblearn.over_sampling <span class="c-kw">import</span> SMOTE<br>
-<span class="c-com"># highly imbalanced: ~0.2% fraud cases</span><br>
-X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
+            <div class="proj-role">Team project (3 students) — Developer &amp; Data Scientist</div>
+            <p class="proj-desc">Fraud costs financial institutions billions every year, but it's a genuine needle-in-a-haystack problem — only 0.175% of transactions in this dataset were actually fraudulent. Built a classification pipeline across 4 integrated datasets (777K+ transactions) to catch it anyway, applying SMOTE and engineered features to fight the imbalance, then evaluated Logistic Regression vs. Decision Tree and used K-Means/DBSCAN to segment high-risk customer behavior.</p>
+            <div class="chart-wrap">
+              <canvas id="fraudChart" role="img" aria-label="Bar chart comparing precision, recall, and F1-score for Logistic Regression vs Decision Tree on fraud detection. Logistic Regression: precision 0.19%, recall 97.43%, F1 0.4%. Decision Tree: precision 33.03%, recall 40.07%, F1 36.21%.">Decision Tree outperformed Logistic Regression on precision (33.03% vs 0.19%) and F1-score (36.21% vs 0.4%), while Logistic Regression had higher recall (97.43% vs 40.07%).</canvas>
+            </div>
+            <p class="stat-callout"><span class="stat-num">48x</span> higher fraud rate among DBSCAN-flagged outliers (0.31% vs 0.0065%)</p>
+            <div class="proj-links">
+              <a href="https://github.com/renad-ibrahim2002/DataMining-Fall2025-Project" target="_blank" rel="noopener">→ view on GitHub</a>
+            </div>
           </div>
         </article>
 
@@ -523,10 +573,13 @@ X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
           </div>
           <div class="proj-body">
             <div class="proj-role">Sprint Team Leader</div>
-            <p class="proj-desc">Led a student sprint team building a cross-platform ride-sharing app with real-time location matching via the Google Maps API — shipped to both iOS and Android.</p>
-            <div class="proj-code"><span class="c-com">// stack</span><br>
-<span class="c-kw">const</span> stack = [<span class="c-str">'Flutter'</span>, <span class="c-str">'Firebase'</span>, <span class="c-str">'Google Maps API'</span>];<br>
-<span class="c-fn">ship</span>(stack) <span class="c-com">// → iOS + Android</span></div>
+            <p class="proj-desc">University students needed a cheaper, easier way to split rides and cut down commuting costs — Team project (4-5 students) building a cross-platform ride-sharing app to solve exactly that. Served as Sprint Team Leader, coordinating sprint planning for real-time location matching via the Google Maps API, shipped to both iOS and Android.</p>
+            <div class="proj-code"><span class="c-com">// real project stats, not just claims</span><br>
+<span class="c-out">50+ tests</span> · <span class="c-out">~15,800 lines of code</span> · <span class="c-out">100% test pass rate</span></div>
+            <div class="proj-links">
+              <a href="https://youtu.be/dffy7xi07cQ" target="_blank" rel="noopener">→ watch demo video</a>
+              <a href="https://github.com/TalalAlHamer/CMPE460-UniRide" target="_blank" rel="noopener">→ view on GitHub</a>
+            </div>
           </div>
         </article>
 
@@ -569,19 +622,26 @@ X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
     <div class="wrap">
       <div class="eyebrow">credentials/</div>
       <h2>Education &amp; certifications</h2>
-      <div class="two-col">
+      <div class="three-col">
         <div class="panel">
           <h3>Education</h3>
           <div class="edu-item">
             <strong>B.S. Computer Science</strong>
-            <span>American University of Bahrain — Riffa, Bahrain<br>Sep 2022 – Dec 2026</span>
+            <span>American University of Bahrain — Riffa, Bahrain<br>GPA: 3.37/4.0<br>Sep 2022 – Dec 2026</span>
           </div>
+        </div>
+        <div class="panel">
+          <h3>Awards</h3>
+          <div class="cert-item">Research and Publication Award — Jun 2026</div>
+          <div class="cert-item">Dean's List — Feb 2024</div>
         </div>
         <div class="panel">
           <h3>Certifications</h3>
           <div class="cert-item">Cisco CCNA: Switching, Routing &amp; Wireless Essentials — 2026</div>
           <div class="cert-item">Cisco CCNA: Enterprise Networking, Security &amp; Automation — 2026</div>
           <div class="cert-item">Microsoft Certified: Azure AI Fundamentals — 2025</div>
+          <div class="cert-item">Microsoft: Train and Evaluate Deep Learning Models — 2025</div>
+          <div class="cert-item">Microsoft: Train and Evaluate Clustering Models — 2025</div>
         </div>
       </div>
     </div>
@@ -594,7 +654,7 @@ X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
       <div class="contact-term">
         <div class="prompt-line">$ ./contact.sh --reach-out</div>
         <div class="contact-rows">
-          <div class="contact-row"><span class="k">email</span> <a href="mailto:journalss2002@gmail.com">journalss2002@gmail.com</a></div>
+          <div class="contact-row"><span class="k">email</span> <a href="mailto:renad.ibrahim.cs@gmail.com">renad.ibrahim.cs@gmail.com</a></div>
           <div class="contact-row"><span class="k">phone</span> <a href="tel:+966548940430">+966 54 894 0430</a></div>
           <div class="contact-row"><span class="k">linkedin</span> <a href="https://linkedin.com/in/renad-ibrahim2002" target="_blank" rel="noopener">linkedin.com/in/renad-ibrahim2002</a></div>
           <div class="contact-row"><span class="k">github</span> <a href="https://github.com/renad-ibrahim2002" target="_blank" rel="noopener">github.com/renad-ibrahim2002</a></div>
@@ -604,6 +664,125 @@ X_res, y_res = <span class="c-fn">SMOTE</span>().fit_resample(X, y)</div>
   </section>
 
   <footer>built by Renad Ibrahim · single-page portfolio</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  // churn rate by contract type chart
+  const churnChartEl = document.getElementById('churnChart');
+  if (churnChartEl) {
+    new Chart(churnChartEl, {
+      type: 'bar',
+      data: {
+        labels: ['Month-to-month', 'One year', 'Two year'],
+        datasets: [{
+          data: [42.71, 11.27, 2.83],
+          backgroundColor: ['#e8788a', '#f2a65a', '#5fd4c4'],
+          borderRadius: 4,
+          barThickness: 44,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 50,
+            grid: { color: '#1f2740' },
+            ticks: { color: '#8891ac', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + '%' },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#aab2cc', font: { family: 'IBM Plex Mono', size: 11 } },
+          },
+        },
+      },
+    });
+  }
+
+  // fraud detection model comparison chart
+  const fraudChartEl = document.getElementById('fraudChart');
+  if (fraudChartEl) {
+    new Chart(fraudChartEl, {
+      type: 'bar',
+      data: {
+        labels: ['Precision', 'Recall', 'F1-score'],
+        datasets: [
+          {
+            label: 'Logistic Regression',
+            data: [0.19, 97.43, 0.4],
+            backgroundColor: '#8891ac',
+            borderRadius: 4,
+          },
+          {
+            label: 'Decision Tree',
+            data: [33.03, 40.07, 36.21],
+            backgroundColor: '#f2a65a',
+            borderRadius: 4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            labels: { color: '#aab2cc', font: { family: 'IBM Plex Mono', size: 11 }, boxWidth: 12 },
+          },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: '#1f2740' },
+            ticks: { color: '#8891ac', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + '%' },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#aab2cc', font: { family: 'IBM Plex Mono', size: 11 } },
+          },
+        },
+      },
+    });
+  }
+
+  // model comparison chart for the research project
+  const modelChartEl = document.getElementById('modelChart');
+  if (modelChartEl) {
+    new Chart(modelChartEl, {
+      type: 'bar',
+      data: {
+        labels: ['Random Forest', 'SVM', 'CNN'],
+        datasets: [{
+          data: [71.39, 72.15, 65.91],
+          backgroundColor: ['#5fd4c4', '#f2a65a', '#8891ac'],
+          borderRadius: 4,
+          barThickness: 44,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: '#1f2740' },
+            ticks: { color: '#8891ac', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + '%' },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#aab2cc', font: { family: 'IBM Plex Mono', size: 11 } },
+          },
+        },
+      },
+    });
+  }
+</script>
 
 <script>
   // live sentiment API widget
