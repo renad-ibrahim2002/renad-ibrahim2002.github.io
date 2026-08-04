@@ -273,6 +273,21 @@
     position: relative;
     height: 180px;
   }
+  .rag-flow{
+    background: var(--bg-0);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .rag-flow svg{ width: 100%; height: auto; display: block; }
+  .rag-flow-example{
+    font-family: var(--mono); font-size: 12px;
+    color: var(--text-2);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .rag-flow-example em{ color: var(--teal); font-style: normal; }
   .stat-callout{
     font-family: var(--mono); font-size: 13px;
     color: var(--text-1);
@@ -423,7 +438,7 @@
         </div>
       </div>
       <div class="hero-links">
-        <a href="Renad_Ibrahim_CV.pdf" class="resume-btn" download>⬇ download resume</a>
+        <a href="Renad_Ibrahim_CV.pdf" class="resume-btn" download="Renad_Ibrahim_CV.pdf">⬇ download resume</a>
         <a href="#projects">→ view projects</a>
         <a href="mailto:renad.ibrahim.cs@gmail.com">✉ email</a>
         <a href="https://linkedin.com/in/renad-ibrahim2002" target="_blank" rel="noopener">in linkedin</a>
@@ -492,6 +507,52 @@
       <div class="eyebrow">projects/</div>
       <h2>Selected work</h2>
       <div class="proj-list">
+
+        <article class="proj-card">
+          <div class="proj-tab">
+            <span class="proj-name">report-rag-api/</span>
+            <span class="proj-date">Aug 2026</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-role">Retrieval-Augmented Generation (RAG)</div>
+            <p class="proj-desc">Reading through a full research report to find one answer is slow — this lets you just ask. A question gets matched against the report using TF-IDF retrieval, and the most relevant passages are sent to an LLM (Gemini) to generate a grounded answer, sourced from a real data mining report I authored.</p>
+            <div class="rag-flow">
+              <svg viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: question flows through TF-IDF retrieval, then top matching passages plus the question go to Gemini, producing a grounded answer">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#5fd4c4"/>
+                  </marker>
+                </defs>
+                <line x1="108" y1="60" x2="180" y2="60" stroke="#5fd4c4" stroke-width="2" marker-end="url(#arrow)"/>
+                <line x1="288" y1="60" x2="360" y2="60" stroke="#5fd4c4" stroke-width="2" marker-end="url(#arrow)"/>
+                <line x1="468" y1="60" x2="540" y2="60" stroke="#5fd4c4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="8" y="30" width="100" height="60" rx="8" fill="#151d33" stroke="#2a3453"/>
+                <text x="58" y="55" text-anchor="middle" fill="#eef0f7" font-family="IBM Plex Mono" font-size="11" font-weight="600">Question</text>
+                <text x="58" y="70" text-anchor="middle" fill="#8891ac" font-family="IBM Plex Mono" font-size="9">"What is...?"</text>
+
+                <rect x="180" y="30" width="108" height="60" rx="8" fill="#151d33" stroke="#2a3453"/>
+                <text x="234" y="52" text-anchor="middle" fill="#eef0f7" font-family="IBM Plex Mono" font-size="11" font-weight="600">TF-IDF</text>
+                <text x="234" y="66" text-anchor="middle" fill="#eef0f7" font-family="IBM Plex Mono" font-size="11" font-weight="600">Retrieval</text>
+                <text x="234" y="80" text-anchor="middle" fill="#8891ac" font-family="IBM Plex Mono" font-size="9">top 3 chunks</text>
+
+                <rect x="360" y="30" width="108" height="60" rx="8" fill="#151d33" stroke="#2a3453"/>
+                <text x="414" y="55" text-anchor="middle" fill="#eef0f7" font-family="IBM Plex Mono" font-size="11" font-weight="600">Gemini</text>
+                <text x="414" y="70" text-anchor="middle" fill="#8891ac" font-family="IBM Plex Mono" font-size="9">generates answer</text>
+
+                <rect x="540" y="30" width="172" height="60" rx="8" fill="#151d33" stroke="#f2a65a"/>
+                <text x="626" y="55" text-anchor="middle" fill="#f2a65a" font-family="IBM Plex Mono" font-size="11" font-weight="600">Grounded Answer</text>
+                <text x="626" y="70" text-anchor="middle" fill="#8891ac" font-family="IBM Plex Mono" font-size="9">sourced from the report</text>
+              </svg>
+              <p class="rag-flow-example">real example: <em>"What is the Hopkins statistic?"</em> → retrieved passage matched at 0.575 cosine similarity → correct, grounded answer generated</p>
+            </div>
+            <p class="stat-callout">Note: generation runs on Google Gemini's free tier, which occasionally returns a temporary 503 under high demand — retrieval and the underlying logic are fully reliable and tested; only the LLM call itself can be briefly delayed.</p>
+            <div class="proj-links">
+              <a href="https://report-rag-api.onrender.com/docs" target="_blank" rel="noopener">→ try it yourself</a>
+              <a href="https://github.com/renad-ibrahim2002/report-rag-api" target="_blank" rel="noopener">→ view on GitHub</a>
+            </div>
+          </div>
+        </article>
 
         <article class="proj-card">
           <div class="proj-tab">
